@@ -1,4 +1,14 @@
 const scenes = [
+   
+    {
+        image: "assets/images/B1.png",
+        title: "Happy Memories",
+        lines: [],
+        choices: [
+            { label: "Enter the realm", next: true }
+        ]
+    },
+          
     {
         image: "assets/images/B1.png",
         lines: [

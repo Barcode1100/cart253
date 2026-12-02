@@ -37,7 +37,7 @@ async function setup() {
 }
 
 /**
- * Draws the current scene, including background and text.
+ * Draws the current scene, including the background, title, lines, and choices.
  */
 function draw() {
     const sceneData = scenes[scene];
@@ -45,6 +45,9 @@ function draw() {
     if (sceneData.background) {
         image(sceneData.background, width / 2, height / 2, width, height);
     }
+
+    drawTitle(sceneData);
+    
 
     drawLines(sceneData.lines);
     drawChoices(sceneData);
@@ -87,6 +90,9 @@ function atChoice() {
     if (!s.choices || reply) {
         return false;
     }
+    if (s.lines.length === 0) {
+        return true;     // no lines, so show the choices straight away
+    }
     const last = s.lines[s.lines.length - 1];
     return lineNumber === s.lines.length - 1 && shown >= last.text.length;
 }
@@ -112,6 +118,19 @@ function drawChoices(sceneData) {
     });
 }
 
+// Draws the big title text if the scene has one.
+function drawTitle(sceneData) {
+    if (!sceneData.title) {
+        return;
+    }
+    noStroke();
+    fill(0, 120);
+    rect(0, height * 0.2, width, height * 0.2);
+    fill(255);
+    textAlign(CENTER, CENTER);
+    textSize(height * 0.12);
+    text(sceneData.title, width / 2, height * 0.3);
+}
 
 
 // Makes the character's text white
