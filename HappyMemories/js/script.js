@@ -88,6 +88,9 @@ function drawChoices(sceneData) {
     }
     textAlign(CENTER, CENTER);
     textSize(height * 0.03);
+
+    // Draw each choice button, highlighting the one under the mouse.
+
     sceneData.choices.forEach((c, i) => {
         const b = choiceBox(i);
         const over = mouseX > b.x && mouseX < b.x + b.w && mouseY > b.y && mouseY < b.y + b.h;
@@ -98,6 +101,8 @@ function drawChoices(sceneData) {
         text(c.label, b.x + b.w / 2, b.y + b.h / 2);
     });
 }
+
+
 
 // Makes the character's text white
 function character(words) {
@@ -166,7 +171,38 @@ function mousePressed() {
         return;
     }
 
-    const lines = scenes[scene].lines;
+    const s = scenes[scene];
+    const lines = s.lines;
+
+    // Choice buttons
+    if (atChoice()) {
+        s.choices.forEach((c, i) => {
+            const b = choiceBox(i);
+            if (mouseX > b.x && mouseX < b.x + b.w && mouseY > b.y && mouseY < b.y + b.h) {
+                if (c.next) {
+                    fadeDir = 1;
+                }
+                else {
+                    reply = voice(c.reply);
+                    shown = 0;
+                }
+            }
+        });
+        return;
+    }
+
+    // Reply showing, finish it, then bring the question back
+    if (reply) {
+        if (shown < reply.text.length) {
+            shown = reply.text.length;
+        }
+        else {
+            reply = null;
+            shown = lines[lines.length - 1].text.length;
+        }
+        return;
+    }
+
     const current = lines[lineNumber];
 
     if (current && shown < current.text.length) {
