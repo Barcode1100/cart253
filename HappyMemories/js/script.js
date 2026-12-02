@@ -45,3 +45,12 @@ function draw() {
     updateFade();
 
 }
+
+function character(text) {
+    return {text: text, colour: [255, 255, 255]};
+}
+
+function voice(text) {
+    return {text: text, colour: [225, 70, 70]};
+}
+
