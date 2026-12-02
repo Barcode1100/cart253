@@ -77,3 +77,59 @@ function drawLines(lines) {
 
 
 }
+
+// Handles the fade in and fade out effect when transitioning between scenes.
+//  It increases or decreases the alpha value of a white rectangle that covers the entire canvas, creating a fade effect.
+
+function updateFade() {
+    if (fadeDir === 1) {
+        fadeAlpha += 6;
+             if (fadeAlpha >= 255) {
+            fadeAlpha = 255;
+            room = (room + 1) % rooms.length;
+            lineNumber = 0;
+            shown = 0;
+            fadeDir = -1;
+        }
+
+// this is the fade out effect
+
+    } else if (fadeDir === -1) {
+        fadeAlpha -= 6;
+        if (fadeAlpha <= 0) {
+            fadeAlpha = 0;
+            fadeDir = 0;
+        }
+    }
+
+    if (fadeAlpha > 0) {
+        noStroke();
+        fill(fadeColour, fadeAlpha);
+        rect(0, 0, width, height);
+    }
+}
+
+// Handles mouse clicks to advance the text or transition to the next scene.
+
+function mousePressed() {
+    if (fadeDir !== 0) {
+        return;
+    }
+
+    // Get the current scene and line
+
+    const lines = scenes[scene].lines;
+    const line = lines[lineNumber];
+
+    // If there are more letters to show in the current line, show them. Otherwise, move to the next line or fade out if at the end of the scene.
+
+    if (line && shown < line.text.length) {
+        shown = line.text.length;
+    } else if (lineNumber < lines.length - 1) {
+        lineNumber++;
+        shown = 0;
+    } else {
+        fadeDir = 1;
+    }
+}
+
