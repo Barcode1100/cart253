@@ -81,6 +81,16 @@ function choiceBox(i) {
     return { x: (width - w) / 2, y: height * 0.5 + i * (h + 15), w: w, h: h };
 }
 
+// True when the last line has finished typing and the scene has choices to show.
+function atChoice() {
+    const s = scenes[scene];
+    if (!s.choices || reply) {
+        return false;
+    }
+    const last = s.lines[s.lines.length - 1];
+    return lineNumber === s.lines.length - 1 && shown >= last.text.length;
+}
+
 // Draws the choice buttons, highlighting the one under the mouse.
 function drawChoices(sceneData) {
     if (!atChoice() || fadeDir !== 0) {
@@ -144,7 +154,12 @@ function updateFade() {
         if (fadeAlpha >= 255) {
             fadeAlpha = 255;
             scene = (scene + 1) % scenes.length;
+                       
             lineNumber = 0;
+            reply = null;
+            shown = 0;
+            fadeDir = -1;
+            
             shown = 0;
             fadeDir = -1;
         }

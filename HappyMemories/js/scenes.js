@@ -13,8 +13,13 @@ const scenes = [
             voice("Instead, seek out the happy memories, the ones that bring you joy."),
             voice("Failing to gather 3 positive memories will result in your demise."),
             character("...demise?"),
-            voice("Focus on your own thoughts and you won't be lost.")
-    
+            voice("Focus on your own thoughts and you won't be lost."),
+            voice("Begin memory retrieval?")
+        ],
+        choices: [
+            { label: "Ok.", next: true },
+            { label: "I’m not ready yet.", reply: "Take your time…" }
         ]
     }
 ];
+    
