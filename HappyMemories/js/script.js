@@ -2,8 +2,7 @@
  * Happy Memories
  * Sawyer Power
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * Traverse a set of memories, attempting to retrieve the happy ones in order to return to reality.
  */
 
 "use strict";
@@ -14,14 +13,16 @@ let scene = 0;          // which scene we're in (a position in the scenes list)
 let lineNumber = 0;    // which line of that scene is on screen
 let shown = 0;         // how many letters of the line are showing (typing effect)
 
-let fadeAlpha = 255;   // how covered the screen is by the fade (0 to 255)
-let fadeDir = -1;      // 1 = fading out, -1 = fading in, 0 = not fading
+let fadeAlpha = 255;   // how covered the screen is by the fade 
+let fadeDir = -1;      
 
 /**
  * Loading the background images.
 */
-function setup() {
+ async function setup() {
     createCanvas(800, 500);
+
+    textFont("IBM Plex Sans");
 
     imageMode(CENTER);
     textAlign(CENTER, CENTER);
@@ -31,8 +32,16 @@ function setup() {
 
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * Draws the current scene, including background and text.
 */
 function draw() {
+    const sceneData = scenes[scene];
+
+    if (sceneData.background) {
+        image(sceneData.background, width / 2, height / 2);
+    } 
+
+    drawLines(sceneData.lines);
+    updateFade();
 
 }
