@@ -46,11 +46,34 @@ function draw() {
 
 }
 
+// makes the character's text white
+
 function character(text) {
     return {text: text, colour: [255, 255, 255]};
 }
+
+// makes the voices's text red
 
 function voice(text) {
     return {text: text, colour: [225, 70, 70]};
 }
 
+// Creates a typing effect for the text, revealing one letter at a time, it also draws a black rectangle behind the text to make it more readable.
+
+function drawLines(lines) {
+    if (!line) {
+        return;
+    }
+
+    shown = min(shown + 0.8, line.text.length);
+
+    noStroke();
+    fill(0, 170);
+    rect(0, height * 0.75, width, height * 0.25);
+
+    fill((line.colour[0], line.colour[1], line.colour[2]));
+    textSize(height * 0.035);
+    text(line.text.substring(0, floor(shown)), width * 0.1, height * 0.75 + height * 0.25);
+
+
+}
