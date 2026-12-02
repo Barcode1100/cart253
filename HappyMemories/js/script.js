@@ -74,6 +74,31 @@ function drawLines(lines) {
     );
 }
 
+// Position of choice button number i.
+function choiceBox(i) {
+    const w = width * 0.5;
+    const h = height * 0.09;
+    return { x: (width - w) / 2, y: height * 0.5 + i * (h + 15), w: w, h: h };
+}
+
+// Draws the choice buttons, highlighting the one under the mouse.
+function drawChoices(sceneData) {
+    if (!atChoice() || fadeDir !== 0) {
+        return;
+    }
+    textAlign(CENTER, CENTER);
+    textSize(height * 0.03);
+    sceneData.choices.forEach((c, i) => {
+        const b = choiceBox(i);
+        const over = mouseX > b.x && mouseX < b.x + b.w && mouseY > b.y && mouseY < b.y + b.h;
+        noStroke();
+        fill(0, over ? 220 : 170);
+        rect(b.x, b.y, b.w, b.h);
+        fill(255);
+        text(c.label, b.x + b.w / 2, b.y + b.h / 2);
+    });
+}
+
 // Makes the character's text white
 function character(words) {
     return { text: words, colour: [255, 255, 255] };
