@@ -16,6 +16,9 @@ let shown = 0;         // how many letters of the line are showing (typing effec
 let fadeAlpha = 255;   // how covered the screen is by the fade
 let fadeDir = -1;      // -1 fading in, 1 fading out, 0 not fading
 
+let reply = null;      // the voice's answer when "not ready" is picked
+
+
 /**
  * Loads the background image for every scene and sets up the canvas.
  */
@@ -44,7 +47,31 @@ function draw() {
     }
 
     drawLines(sceneData.lines);
+    drawChoices(sceneData);
     updateFade();
+}
+
+// Types the current line (or the reply) out one letter at a time.
+function drawLines(lines) {
+    const current = reply || lines[lineNumber];
+    if (!current) {
+        return;
+    }
+
+    shown = min(shown + 0.8, current.text.length);
+
+    noStroke();
+    fill(0, 170);
+    rect(0, height * 0.75, width, height * 0.25);
+
+    fill(...current.colour);
+    textSize(height * 0.035);
+    textAlign(LEFT, TOP);
+    text(
+        current.text.substring(0, floor(shown)),
+        width * 0.05, height * 0.78,
+        width * 0.9, height * 0.2
+    );
 }
 
 // Makes the character's text white
