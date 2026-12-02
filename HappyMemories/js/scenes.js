@@ -26,18 +26,49 @@ const scenes = [
         lines: [
             voice("This is the first memory."),
             character("It feels cold…"),
-            voice("Is it one you want?")
+            character("I don't remember this one."),
+            voice("You won't remember any of them, but you will feel them."),
+            character("...it's cold..."),
+            character("...everything feels far away? "),
+            character("I think the light will run out soon..."),
+            character("...and there is nothing else out there but me."),
+            voice("These memories will not include others."),
+            voice("There may have once been others here, but its only you now."),
+            voice("Focus on yourself for now."),
+            voice("Is this memory one you want?")
+        ],
+        choices: [
+            { label: "Yes", next: true },
+            { label: "No", next: true }
         ]
     },
 
     {
         image: "assets/images/B3.png",
         lines: [
-            voice("This is the second memory."),
+            voice("This is the third memory."),
+            character("The sun..."),
+            character(""),
+            voice("Is it one you want?")
+        ],
+        choices: [
+            { label: "Yes", next: true },
+            { label: "No", reply: "Take your time…" }
+        ]
+    },
+
+     {
+        image: "assets/images/B4.png",
+        lines: [
+            voice("This is the fourth memory."),
             character("It feels cold…"),
             voice("Is it one you want?")
+        ],
+        choices: [
+            { label: "Yes", next: true },
+            { label: "No", reply: "Take your time…" }
         ]
-    }
+    },
 
 
 ];
