@@ -1,0 +1,20 @@
+const scenes = [
+    {
+        image: "assets/images/B1.png",
+        lines: [
+            voice("You've awoken after a deep sleep."),
+            character("..."),
+            voice("You are in a place of memories."),
+            character("...Memories?"),
+            voice("Returning to reality is simple."),
+            voice("To return, you will find yourself in a series of planes, each containing a memory."),
+            voice("Your memories are tied to your emotions, memories you may not remember having will still stir something within you."),
+            voice("For revival, ignore the times you were sad, lonely or afraid."),
+            voice("Instead, seek out the happy memories, the ones that bring you joy."),
+            voice("Failing to gather 3 positive memories will result in your demise."),
+            character("...demise?"),
+            voice("Focus on your own thoughts and you won't be lost.")
+    
+        ]
+    }
+];
