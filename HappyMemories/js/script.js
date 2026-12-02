@@ -24,14 +24,14 @@ let reply = null;      // the voice's answer when "not ready" is picked
  */
 async function setup() {
     
-    await document.fonts.load("16px 'IBM Plex Mono'");
+    await document.fonts.load("32px 'VT323'");
 
     for (const s of scenes) {
         s.background = await loadImage(s.image);
     }
 
     createCanvas(1600, 1000);
-    textFont("IBM Plex Mono");
+    textFont("VT323");
     imageMode(CENTER);
     textAlign(LEFT, TOP);
 }
@@ -52,6 +52,7 @@ function draw() {
 }
 
 // Types the current line (or the reply) out one letter at a time.
+// Types the current line (or the reply) out one letter at a time.
 function drawLines(lines) {
     const current = reply || lines[lineNumber];
     if (!current) {
@@ -65,7 +66,7 @@ function drawLines(lines) {
     rect(0, height * 0.75, width, height * 0.25);
 
     fill(...current.colour);
-    textSize(height * 0.035);
+    textSize(height * 0.055);
     textAlign(LEFT, TOP);
     text(
         current.text.substring(0, floor(shown)),
@@ -73,7 +74,6 @@ function drawLines(lines) {
         width * 0.9, height * 0.2
     );
 }
-
 // Position of choice button number i.
 function choiceBox(i) {
     const w = width * 0.5;
@@ -121,30 +121,10 @@ function character(words) {
 
 // Makes the voice's text red
 function voice(words) {
-    return { text: words, colour: [225, 70, 70] };
+    return { text: words, colour: [225, 0, 0] };
 }
 
-// Types the current line out one letter at a time, on a dark box so it's readable.
-function drawLines(lines) {
-    const current = lines[lineNumber];
-    if (!current) {
-        return;
-    }
 
-    shown = min(shown + 0.8, current.text.length);
-
-    noStroke();
-    fill(0, 170);
-    rect(0, height * 0.75, width, height * 0.25);
-
-    fill(...current.colour);
-    textSize(height * 0.035);
-    text(
-        current.text.substring(0, floor(shown)),
-        width * 0.05, height * 0.78,   // top left of the text
-        width * 0.9, height * 0.2      // box size, so long lines wrap
-    );
-}
 
 // Fades to white and back, moving to the next scene when fully covered.
 function updateFade() {

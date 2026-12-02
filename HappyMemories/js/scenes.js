@@ -20,6 +20,24 @@ const scenes = [
             { label: "Ok.", next: true },
             { label: "I’m not ready yet.", reply: "Take your time…" }
         ]
+    },
+    {
+        image: "assets/images/B2.png",
+        lines: [
+            voice("This is the first memory."),
+            character("It feels cold…"),
+            voice("Is it one you want?")
+        ]
+    },
+
+    {
+        image: "assets/images/B3.png",
+        lines: [
+            voice("This is the second memory."),
+            character("It feels cold…"),
+            voice("Is it one you want?")
+        ]
     }
+
+
 ];
-    
