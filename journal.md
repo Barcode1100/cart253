@@ -77,5 +77,23 @@ When working on the second one, to be honest i spent an hour just locating 23 pn
 For my last prototype however i decided to do something a bit more structured. I used my 23 gathered pngs again because i did not want my hour spent finding all of them to go to waste. Something very popular online is character popularity contests, and i was wondering how i could go about making one of my own. It may be a bit biased since the majority of characters i inputed are my favourites but i asked around if any one had any requests of their own so im not completely selfish. This one has like 3 arrays in it making it the ultimate prototype in this weeks selection. Im getting more confident in using them as well as using loops. Im not too sure on how to improve any of the prototypes i did this week as they were quite experimental, but perhaps in the future i can expand on a tournament style project since for me it seems to be very polished in terms of the work ive done before. 
 
 
+## FINAL PROJECT - Happy Memories
+
+For my final project, i realised i've been mostly relying on using others images, or external ideas to create my prototypes. I wanted this one to be created from my SOUL. 
+
+For the very first week, i found myself just aimlessly grasping onto ideas hoping that one would stick. I looked around and asked what others were planning on doing but a lot of them were in the same boat. When the idea finally came to me i was half asleep at 3 am and knew i had to immediately write it down. When i woke up the next morning it was jumbled mess but a perfectly good project could be made from it. 
+
+This project serves similarily to a choice based visual novel. This was kind of unintentional as i wanted it to be point and click but as i developped my project i found myself hooked to this style. I did'nt develop anything codewise for the first week since i was still stuck on developing my idea. I can create a story on the spot but i am not at the level where i can code freely without a concrete plan on what i want to make. 
+
+The premise follows an unnamed character who is told by a mysterious voice to search through emotion filled memories in order to make their way back to reality. 
+
+I planned the skeleton of the project to work like this:
+
+You would begin on a title screen, giving you the option to start the game, that click on the start button begins the music and also brings up the first dialogue box. The characters text is in white whilst the voice's text is in red which signals who is talking. The voice will tell you that in order to return back to reality (beat the game) you are to gather 3 (positive) memory fragments. You will be searching through 6 locations (completely drawn by me). These locations are both ethereal yet feel very empty. 
+
+Whether or not i add different ambient sounds to each scene is up to whether or not i have time to record those sounds but its an idea id like to accomplish. 
+
+Through these memories you will have the option at the end to choose whether or not you want to take that fragment based on the characters thoughts whilst exploring. Taking a wrong memory will permit you to continue but you will not be able to achieve the "true" ending and reach the last scene.
+
 
 

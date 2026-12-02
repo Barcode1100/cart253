@@ -264,6 +264,8 @@ Last one standing wins!
 [Link to Code](https://github.com/Barcode1100/cart253/blob/main/LoopsChallenge/js/script.js)
 
 
+
+
 # > [Check out my journal!](./journal.md)
 
 
