@@ -65,7 +65,7 @@ const scenes = [
         image: "assets/images/B3.png",
         lines: [
             character("Uhm...I'm almost certain i've never been here before?"),
-            Voice("The accuracy of your memories will shift with timee"),
+            Voice("The accuracy of your memories will shift with time."),
             Voice("The haziness will increase until it eventually fizzles out completely."),
             Voice("Try and focus on what you see before you."),
             Voice("What you feel may be resurgent of a memory you have long forgotten."),
