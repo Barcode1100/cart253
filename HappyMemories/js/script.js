@@ -1,5 +1,5 @@
 /**
- * Happy Memories
+ * Reminiscence
  * Sawyer Power
  * 
  * Traverse a set of memories, attempting to retrieve the happy ones in order to return to reality.
@@ -18,11 +18,24 @@ let fadeDir = -1;      // -1 fading in, 1 fading out, 0 not fading
 
 let reply = null;      // the voice's answer when "not ready" is picked
 
+let optionSound;       // plays when a button is clicked
+let transitionSound;   // plays on every white fade
+let music;             // the game music, starts when "Enter the realm" is clicked
+
+
 
 /**
  * Loads the background image for every scene and sets up the canvas.
  */
 async function setup() {
+
+    optionSound = new Audio("assets/audio/option.mp3");
+    transitionSound = new Audio("assets/audio/Transition.mp3");
+    music = new Audio("assets/audio/Reminicense.wav");
+    music.loop = true;     // keeps repeating
+    music.volume = 0.2;    // 0 is silent, 1 is full volume
+    optionSound.volume = 1;
+    
     
     await document.fonts.load("32px 'VT323'");
 
@@ -143,6 +156,19 @@ function voice(words) {
     return { text: words, colour: [225, 0, 0] };
 }
 
+// Plays a sound effect from the start
+function playSound(sound) {
+    sound.currentTime = 0;
+    sound.play();
+}
+
+
+// Starts the white fade and plays the transition sound
+function startFade() {
+    fadeDir = 1;
+    playSound(transitionSound);
+}
+
 
 
 // Fades to white and back, moving to the next scene when fully covered.
@@ -188,13 +214,21 @@ function mousePressed() {
     const s = scenes[scene];
     const lines = s.lines;
 
+ 
     // Choice buttons
     if (atChoice()) {
         s.choices.forEach((c, i) => {
             const b = choiceBox(i);
             if (mouseX > b.x && mouseX < b.x + b.w && mouseY > b.y && mouseY < b.y + b.h) {
+                playSound(optionSound);
+
+                // The button on the title screen ("Enter the realm") starts the music
+                if (scene === 0 && music.paused) {
+                    music.play();
+                }
+
                 if (c.next) {
-                    fadeDir = 1;
+                    startFade();
                 }
                 else {
                     reply = voice(c.reply);

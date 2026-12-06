@@ -64,22 +64,26 @@ const scenes = [
     {
         image: "assets/images/B3.png",
         lines: [
+            character("..."),
+            character("..."),
+            character("..."),
             character("Uhm...I'm almost certain i've never been here before?"),
-            Voice("The accuracy of your memories will shift with time."),
-            Voice("The haziness will increase until it eventually fizzles out completely."),
-            Voice("Try and focus on what you see before you."),
-            Voice("What you feel may be resurgent of a memory you have long forgotten."),
+            voice("The accuracy of your memories will shift with time."),
+            voice("The haziness will increase until it eventually fizzles out completely."),
+            voice("Try and focus on what you see before you."),
+            voice("What you feel may be resurgent of a memory you have long forgotten."),
             character("..."),
             character("Alright..."),
             character("This place...is like, seeing yourself in the mirror but your reflection seems off."),
             character("Its...odd."),
-            character("Even the sun feels different, like its washing the world in a fresh light."),
+            character("The sun feels different, but strangely comforting."),
+            character("Like its washing the world in a fresh light."),
             character("It's certaintly warmer than the previous memory, maybe this is summer?"),
             character("But which summer..."),
             character("..."),
             character("I like watching the clouds."),
-            Voice("What do you think of this memory?"),
-            Voice("Do you wish to gather this memories' fragment?")
+            voice("What do you think of this memory?"),
+            voice("Do you wish to gather this memories' fragment?")
 
            
         ],
@@ -92,15 +96,78 @@ const scenes = [
      {
         image: "assets/images/B4.png",
         lines: [
-            voice("This is the fourth memory."),
-            character("It feels cold…"),
-            voice("Is it one you want?")
+            
+            character("This is the most 'realistic' memory i've seen so far."),
+            character("I should feel grounded?"),
+            character("But why do i still feel so transparent?"),
+            character("Why do i feel even less real."),
+            character("I find it so difficult to determine where these memories even come from."),
+            character("Is this even me?"),
+            character("Is it something i lost?"),
+            character("is it-"),
+            voice("Stay focused, you are here to gather your memories."),
+            voice("You are not here to question your existence."),
+            character("..."),
+            character("This place isn't warm, nor is it cold."),
+            character("It just is."),
+            character("There's a fog so thick i can't see anything except what's directly in front of me."),
+            character("But...with a proper chance, i'd like to keep walking."),
+            voice("How do you feel about this memory."),
+            voice("Is it a fragment you want?")
+
+            
         ],
         choices: [
             { label: "Yes", next: true },
             { label: "No", next: true }
         ]
     },
+
+    {
+        image: "assets/images/B5.png",
+        lines: [
+            
+            character("..."),
+            character("..."),
+            character("..."),
+            character("Since when can something so crystalline blue"),
+            character("...burn so deeply red?"),
+            character("I think i wanted to live in a place like this once."),
+            character("I should feel happy."),
+            character("but i can't help but feel a little sad.")
+           
+
+            
+        ],
+        choices: [
+            { label: "Yes", next: true },
+            { label: "No", next: true }
+        ]
+    },
+
+     {
+        image: "assets/images/B6.png",
+        lines: [
+            
+            character("..."),
+            character("..."),
+            character("..."),
+            character("Since when can something so crystalline blue"),
+            character("...burn so deeply red?"),
+            character("I think i wanted to live in a place like this once."),
+            character("I should feel happy."),
+            character("but i can't help but feel a little sad.")
+           
+
+            
+        ],
+        choices: [
+            { label: "Yes", next: true },
+            { label: "No", next: true }
+        ]
+    },
+
+
 
 
 ];
