@@ -2,7 +2,7 @@ const scenes = [
    
     {
         image: "assets/images/B1.png",
-        title: "Happy Memories",
+        title: "Reminicence",
         lines: [],
         choices: [
             { label: "Enter the realm", next: true }
