@@ -27,6 +27,8 @@ let music;             // the game music, starts when "Enter the realm" is click
 let titleCard;         // the title card i drew for this game
 let dialogueBox;       // the custom dialouge box i cooked up.
 
+let endingMusic = null; // the ending's song, made when an ending starts
+
 
 
 /**
@@ -167,6 +169,26 @@ function playSound(sound) {
     sound.play();
 }
 
+// Changes the music when a scene starts. 
+// Going back to the title screen stops it.
+function updateMusic() {
+    const song = scenes[scene].song;
+
+    if (song) {
+        music.pause();
+        endingMusic = new Audio("assets/audio/" + song);
+        endingMusic.loop = true;
+        endingMusic.volume = 0.5;
+        endingMusic.play();
+    }
+    else if (scene === 0) {
+        music.currentTime = 0;
+        if (endingMusic) {
+            endingMusic.pause();
+            endingMusic = null;
+        }
+    }
+}
 
 // Starts the white fade to a scene (by its number) and plays the transition sound
 function startFade(target) {
@@ -185,6 +207,9 @@ function updateFade() {
         if (fadeAlpha >= 255) {
             fadeAlpha = 255;
            scene = fadeTarget;
+
+           scene = fadeTarget;
+           updateMusic();
                        
             lineNumber = 0;
             reply = null;

@@ -6,7 +6,15 @@ Sawyer Power
 
 ## Description
 
-This description should help the reader understand what the program is, anything they should know to be able to experience it (controls, special features, etc.), and what the desired user experience is. For example:
+Reminiscence is a choice-based game that challenges your intuition when it comes to understanding people. 
+You play through the eyes of an unnamed character who is told to go through 6 emotion-filled memories to get another shot at life.
+
+There are two endings to this game.
+
+To achieve the true ending you must correctly retrieve 3 positive memories. 
+Retrieving a negative memory fragment at any point, or failing to retrieve a positive fragment will allow you to continue the game, but will not allow you to achieve the true ending.
+
+Focus on your intuition!
 
 ## Attribution
 

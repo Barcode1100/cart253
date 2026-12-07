@@ -12,18 +12,24 @@ const scenes = [
     {
         image: "assets/images/B1.png",
         lines: [
+
+            character("..."),
+            character("What happened…"),
             voice("You've been given another chance."),
             character("..."),
-            voice("You are in a place of memories."),
+            voice("You are in a void of memories."),
             character("...Memories?"),
+            character("Why...I don't understand."),
             voice("I am allowing you to return to the world of the living."),
-            character("why?"),
+            character("Am I..."),
             voice("..."),
             voice("To return, you will find yourself in a series of planes, each containing a memory."),
             voice("Your memories are tied to your emotions, memories you may not remember having will still stir something within you."),
-            voice("For revival, ignore the times you were sad, lonely or afraid."),
+            voice("To return you must understand yourself."),
+            voice("Ignore the times you were sad, lonely or afraid."),
             voice("Instead, seek out your happy memories, the ones that make you feel warm and smile..."),
-            voice("... as failing to gather 3 positive memories will result in finalising your demise."),
+            voice("You will traverse through 6 of your most potent memories to gather their fragments."),
+            voice("Failing to gather 3 positive memory fragments will result in finalising your demise."),
             character("...Demise?"),
             voice("Focus on your own thoughts and you won't be lost."),
             voice("Do you wish to start your memory retrieval?")
@@ -195,6 +201,7 @@ const scenes = [
      {
         image: "assets/images/B6.png",
         memory: "bad",
+        lastMemory: true,
         lines: [
             
             voice("Your final memory..."),
@@ -227,10 +234,55 @@ const scenes = [
             
         ],
         choices: [
-            { label: "I Can't", take: true },
-            { label: "...", take: false }
+            { label: "I Can't", take: false },
+            { label: "...", take: true }
         ]
     },
+
+        // Good ending
+    {
+        image: "assets/images/BEND.png",
+        song: "GoodEnding.mp3",
+        lines: [
+            character("..."),
+            character("..."),
+            character("..."),
+            character("..."),
+            character("..."),
+            character("This is real."),
+            character("..."),
+            character("I feel like i'm missing something."),
+            character("A LOT of things."),
+            character("That voice...is gone"),
+            
+            character("...i suppose i must've looked to the sky with questions..."),
+            character("and recieved an answer I still don't understand."),
+            character("Do i drown in a blissful ignorance?"),
+            character("Or do i attempt to search for what has yet to be seen..."),
+            character("..."),
+            character("..."),
+            character("..."),
+            character("This won't be the end.")
+
+        ],
+        after: 0    // after this, go back to the title screen
+    },
+
+    // Bad ending 
+    {
+        image: "assets/images/BadEnd.png",
+        song: "GoodEnding.mp3",
+        lines: [
+            voice("I believe you have a lot left to experience."),
+            voice("In the pursuit of understanding oneself."),
+            voice("You've arrived exactly where you were supposed to be."),
+            voice("But you were not ready."),
+            voice("You may repeat the cycle an infinite number of times..."),
+            voice("...to understand the patterns."),
+            voice("But the loss on the first try will become a permanent scar.")
+        ],
+        after: 0
+    }
 
 
 
