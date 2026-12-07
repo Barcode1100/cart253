@@ -117,6 +117,7 @@ const scenes = [
             voice("Stay focused, you are here to gather your memories."),
             voice("You are not here to question your existence."),
             character("..."),
+            character("...right...i'm experiencing an exsistential crisis."),
             character("This place isn't warm, nor is it cold."),
             character("It just is."),
             character("There's a fog so thick i can't see anything except what's directly in front of me."),
@@ -140,7 +141,7 @@ const scenes = [
             character("..."),
             character("..."),
             character("..."),
-            character("Since when can something so crystalline blue"),
+            character("Since when can something so crystalline blue..."),
             character("...burn so deeply red?"),
             character("I think i wanted to live in a place like this once."),
             character("I should feel happy."),
@@ -242,7 +243,7 @@ const scenes = [
         // Good ending
     {
         image: "assets/images/BEND.png",
-        song: "GoodEnding.mp3",
+        song: "GoodEnding.wav",
         lines: [
             character("..."),
             character("..."),
@@ -271,7 +272,7 @@ const scenes = [
     // Bad ending 
     {
         image: "assets/images/BadEnd.png",
-        song: "GoodEnding.mp3",
+        song: "BadEnding.mp3",
         lines: [
             voice("I believe you have a lot left to experience."),
             voice("In the pursuit of understanding oneself."),
