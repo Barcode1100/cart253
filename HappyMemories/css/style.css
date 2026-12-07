@@ -1,20 +1,22 @@
 /*********************************************
 
-Here is a description of any special CSS used.
-In this case it's just padding and margin to 0
-and then centring the canvas (and anything else)
-using the CSS Grid.
-
-Also hides overflow.
+this css should everything scale together when
+opening this project with different laptops, fixing monitor 
+sizing issues
 
 **********************************************/
 
 body {
-  padding: 0;
   margin: 0;
-  display: grid; /* Set up the grid and justify/align to center */
+  background: #000;
+  height: 100vh;
+  display: flex;
   justify-content: center;
-  align-content: center;
-  height: 100vh; /* Body is the height of the viewport */
-  overflow: hidden; /* Hide anything that goes off the window size */
+  align-items: center;
+  overflow: hidden;
+}
+
+canvas {
+  width: min(100vw, 160vh) !important;
+  height: min(100vh, 62.5vw) !important;
 }

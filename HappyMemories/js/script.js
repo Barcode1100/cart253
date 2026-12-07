@@ -86,7 +86,7 @@ function drawLines(lines) {
         return;
     }
 
-    shown = min(shown + 0.8, current.text.length);
+    shown = min(shown + 0.6, current.text.length);
 
     image(dialogueBox, width / 2, height * 0.875, width, height * 0.25);
 
@@ -103,7 +103,7 @@ function drawLines(lines) {
         width * 0.9, height * 0.2
     );
 }
-// Position of choice button number i.
+// Position of choice button number 1.
 function choiceBox(i) {
     const w = width * 0.5;
     const h = height * 0.09;
@@ -163,7 +163,7 @@ function voice(words) {
     return { text: words, colour: [200, 0, 0] };
 }
 
-// Plays a sound effect from the start
+// Plays my sound effect from the start
 function playSound(sound) {
     sound.currentTime = 0;
     sound.play();
@@ -312,5 +312,17 @@ function mousePressed() {
     }
     else {
         startFade(nextScene);
+    }
+}
+
+// Press F to go fullscreen, press F again (or Esc) to exit
+function keyPressed() {
+    if (key === "f" || key === "F") {
+        if (document.fullscreenElement) {
+            document.exitFullscreen();
+        }
+        else {
+            document.documentElement.requestFullscreen();
+        }
     }
 }
