@@ -22,6 +22,8 @@ let optionSound;       // plays when a button is clicked
 let transitionSound;   // plays on every white fade
 let music;             // the game music, starts when "Enter the realm" is clicked
 
+let titleCard;         // the title card i drew for this game
+
 
 
 /**
@@ -41,7 +43,9 @@ async function setup() {
 
     for (const s of scenes) {
         s.background = await loadImage(s.image);
+        
     }
+    titleCard = await loadImage("assets/images/TitleCard.png");
 
     createCanvas(1600, 1000);
     textFont("VT323");
@@ -131,20 +135,13 @@ function drawChoices(sceneData) {
     });
 }
 
-// Draws the big title text if the scene has one.
+// Draws the title card image if the scene has a title.
 function drawTitle(sceneData) {
     if (!sceneData.title) {
         return;
     }
-    noStroke();
-    fill(0, 120);
-    rect(0, height * 0.2, width, height * 0.2);
-    fill(255);
-    textAlign(CENTER, CENTER);
-    textSize(height * 0.12);
-    text(sceneData.title, width / 2, height * 0.3);
+    image(titleCard, width / 2, height * 0.3);
 }
-
 
 // Makes the character's text white
 function character(words) {
