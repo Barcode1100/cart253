@@ -86,8 +86,12 @@ function drawLines(lines) {
 
     image(dialogueBox, width / 2, height * 0.875, width, height * 0.25);
 
+    //size of text as well as the stroke to make the letters pop out a little bit more
+
     fill(...current.colour);
     textSize(height * 0.055);
+    stroke(0);
+    strokeWeight(1.5);
     textAlign(LEFT, TOP);
     text(
         current.text.substring(0, floor(shown)),
@@ -122,6 +126,7 @@ function drawChoices(sceneData) {
     }
     textAlign(CENTER, CENTER);
     textSize(height * 0.03);
+   
 
     // Draw each choice button, highlighting the one under the mouse.
 
@@ -151,7 +156,7 @@ function character(words) {
 
 // Makes the voice's text red
 function voice(words) {
-    return { text: words, colour: [225, 0, 0] };
+    return { text: words, colour: [255, 66, 0] };
 }
 
 // Plays a sound effect from the start
