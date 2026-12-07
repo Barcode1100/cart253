@@ -15,6 +15,8 @@ let shown = 0;         // how many letters of the line are showing (typing effec
 
 let fadeAlpha = 255;   // how covered the screen is by the fade
 let fadeDir = -1;      // -1 fading in, 1 fading out, 0 not fading
+let fadeTarget = 0;    // the scene to go to once the screen is fully covered
+let mistakes = 0;      // how many memories the player chose wrong this run
 
 let reply = null;      // the voice's answer when "not ready" is picked
 
@@ -166,8 +168,9 @@ function playSound(sound) {
 }
 
 
-// Starts the white fade and plays the transition sound
-function startFade() {
+// Starts the white fade to a scene (by its number) and plays the transition sound
+function startFade(target) {
+    fadeTarget = target;
     fadeDir = 1;
     playSound(transitionSound);
 }
@@ -181,7 +184,7 @@ function updateFade() {
         fadeAlpha += 6;
         if (fadeAlpha >= 255) {
             fadeAlpha = 255;
-            scene = (scene + 1) % scenes.length;
+           scene = fadeTarget;
                        
             lineNumber = 0;
             reply = null;
@@ -216,8 +219,8 @@ function mousePressed() {
 
     const s = scenes[scene];
     const lines = s.lines;
+    const nextScene = (scene + 1) % scenes.length;
 
- 
     // Choice buttons
     if (atChoice()) {
         s.choices.forEach((c, i) => {
@@ -225,13 +228,29 @@ function mousePressed() {
             if (mouseX > b.x && mouseX < b.x + b.w && mouseY > b.y && mouseY < b.y + b.h) {
                 playSound(optionSound);
 
-                // The button on the title screen ("Enter the realm") starts the music
-                if (scene === 0 && music.paused) {
-                    music.play();
+                // The button on the title screen ("Enter the realm") starts a new run and the music
+                if (scene === 0) {
+                    mistakes = 0;
+                    if (music.paused) {
+                        music.play();
+                    }
                 }
 
-                if (c.next) {
-                    startFade();
+                if (s.memory) {
+                    // A memory scene: taking a good memory or leaving a bad one is the right choice
+                    if (c.take !== (s.memory === "good")) {
+                        mistakes++;
+                    }
+
+                    if (s.lastMemory && mistakes > 0) {
+                        startFade(scenes.length - 1);   // the bad ending is always the last scene
+                    }
+                    else {
+                        startFade(nextScene);           // the next memory, or the good ending after the last one
+                    }
+                }
+                else if (c.next) {
+                    startFade(nextScene);
                 }
                 else {
                     reply = voice(c.reply);
@@ -263,7 +282,10 @@ function mousePressed() {
         lineNumber++;
         shown = 0;
     }
+    else if (s.after !== undefined) {
+        startFade(s.after);   // this scene says where to go next (the endings go back to the title)
+    }
     else {
-        fadeDir = 1;
+        startFade(nextScene);
     }
 }

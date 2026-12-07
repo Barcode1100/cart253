@@ -35,6 +35,7 @@ const scenes = [
     },
     {
         image: "assets/images/B2.png",
+        memory: "bad",
         lines: [
             voice("This is the first memory."),
             character("Oh...I can't recall why i was ever here."),
@@ -56,13 +57,14 @@ const scenes = [
         
       
         choices: [
-            { label: "Yes", next: true },
-            { label: "No", next: true }
+            { label: "Yes", take: true },
+            { label: "No", take: false }
         ]
     },
 
     {
         image: "assets/images/B3.png",
+        memory: "good",
         lines: [
             character("..."),
             character("..."),
@@ -88,13 +90,14 @@ const scenes = [
            
         ],
         choices: [
-            { label: "Yes", next: true },
-            { label: "No", next: true }
+            { label: "Yes", take: true },
+            { label: "No", take: false }
         ]
     },
 
      {
         image: "assets/images/B4.png",
+        memory: "good",
         lines: [
             
             character("This is the most 'realistic' memory i've seen so far."),
@@ -118,13 +121,14 @@ const scenes = [
             
         ],
         choices: [
-            { label: "Yes", next: true },
-            { label: "No", next: true }
+            { label: "Yes", take: true },
+            { label: "No", take: false }
         ]
     },
 
     {
         image: "assets/images/B5.png",
+        memory: "bad",
         lines: [
             
             character("..."),
@@ -147,13 +151,14 @@ const scenes = [
             
         ],
         choices: [
-            { label: "Yes", next: true },
-            { label: "No", next: true }
+            { label: "Yes", take: true },
+            { label: "No", take: false }
         ]
     },
 
      {
         image: "assets/images/B7.png",
+        memory: "good",
         lines: [
             
             character("..."),
@@ -182,17 +187,21 @@ const scenes = [
             
         ],
         choices: [
-            { label: "Yes", next: true },
-            { label: "No", next: true }
+            { label: "Yes", take: true },
+            { label: "No", take: false }
         ]
     },
 
      {
         image: "assets/images/B6.png",
+        memory: "bad",
         lines: [
             
+            voice("Your final memory..."),
+            voice("Think carefully."),
             character("..."),
             character("They said the sun would continue to shine on earth for billions of years to come."),
+            character("I hold onto that hope."),
             character("So why does it feel so non-exsistent here?"),
             character("In fact, there is no possible way this can be real?"),
             character("Have i really experienced this?"),
@@ -201,15 +210,25 @@ const scenes = [
             voice("Each memory resounds deeply within your soul, scenes which i've simply pulled out."),
             character("But when would i have been here?"),
             voice("Recently i believe, as it is the closest memory i've procured from you."),
-            character("recently...")            
+            character("recently..."), 
+            character("..."),      
+            character("Is this place really in the same plane of exsistence as my other memories?"),
+            voice("..."),
+            voice("Are you prepared to make your decision?"),
+            character("Why is choosing wrong going to lead to my demise?"),
+            character("Why was I ever in a place like this in the first place?"),
+            character("This..."),
+            character("This IS my final memory isn't it."),
+            character("Who even are you?"),
+            voice("Will you return this memory to it's rightful place?")     
           
            
 
             
         ],
         choices: [
-            { label: "Yes", next: true },
-            { label: "No", next: true }
+            { label: "I Can't", take: true },
+            { label: "...", take: false }
         ]
     },
 
