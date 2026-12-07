@@ -23,6 +23,7 @@ let transitionSound;   // plays on every white fade
 let music;             // the game music, starts when "Enter the realm" is clicked
 
 let titleCard;         // the title card i drew for this game
+let dialogueBox;       // the custom dialouge box i cooked up.
 
 
 
@@ -46,6 +47,8 @@ async function setup() {
         
     }
     titleCard = await loadImage("assets/images/TitleCard.png");
+
+    dialogueBox = await loadImage("assets/images/dialouge.png");
 
     createCanvas(1600, 1000);
     textFont("VT323");
@@ -81,9 +84,7 @@ function drawLines(lines) {
 
     shown = min(shown + 0.8, current.text.length);
 
-    noStroke();
-    fill(0, 170);
-    rect(0, height * 0.75, width, height * 0.25);
+    image(dialogueBox, width / 2, height * 0.875, width, height * 0.25);
 
     fill(...current.colour);
     textSize(height * 0.055);
