@@ -18,7 +18,7 @@ const scenes = [
             character("...Memories?"),
             voice("I am allowing you to return to the world of the living."),
             character("why?"),
-            voice("Never mind that, you are here now."),
+            voice("..."),
             voice("To return, you will find yourself in a series of planes, each containing a memory."),
             voice("Your memories are tied to your emotions, memories you may not remember having will still stir something within you."),
             voice("For revival, ignore the times you were sad, lonely or afraid."),
@@ -134,7 +134,49 @@ const scenes = [
             character("...burn so deeply red?"),
             character("I think i wanted to live in a place like this once."),
             character("I should feel happy."),
-            character("but i can't help but feel a little sad.")
+            character("but i can't help but feel a little sad."),
+            character("To know I was meant to be here...and I can't stay."),
+            character("Does the passing of time still frighten me?"),
+            character("..."),
+            character("It's giving me the weirdest feeling."),
+            character("..."),
+            voice("How do you wish to proceed here?"),
+            voice("Are you going to take the fragment?")
+           
+
+            
+        ],
+        choices: [
+            { label: "Yes", next: true },
+            { label: "No", next: true }
+        ]
+    },
+
+     {
+        image: "assets/images/B7.png",
+        lines: [
+            
+            character("..."),
+            character("...!"),
+            character("I know i have never been here, but..."),
+            character("I know this place."),
+            character("Why am i so sure of such a confusing thing!"),
+            voice("Your mind is capable of much more than you think."),
+            character("But is this really a memory?"),
+            voice("...focus."),
+            character("right...fine."),
+            character("..."),
+            character("This place feels like a home i've never lived in."),
+            character("The air is so clear, and I somehow don't feel so alone."),
+            character("But, I can't help but think...that i've made an irreversible choice here."),
+            character("Even if i've never been here."),
+            character("..."),
+            character("I wonder..."),
+            character("If it will be morning, or night soon."),
+            voice("Have you made a decision?"),
+            voice("Are you going to take it?")
+
+          
            
 
             
@@ -150,13 +192,17 @@ const scenes = [
         lines: [
             
             character("..."),
-            character("..."),
-            character("..."),
-            character("Since when can something so crystalline blue"),
-            character("...burn so deeply red?"),
-            character("I think i wanted to live in a place like this once."),
-            character("I should feel happy."),
-            character("but i can't help but feel a little sad.")
+            character("They said the sun would continue to shine on earth for billions of years to come."),
+            character("So why does it feel so non-exsistent here?"),
+            character("In fact, there is no possible way this can be real?"),
+            character("Have i really experienced this?"),
+            voice("You have."),
+            voice("Nothing I have shown you has come from anything but you."),
+            voice("Each memory resounds deeply within your soul, scenes which i've simply pulled out."),
+            character("But when would i have been here?"),
+            voice("Recently i believe, as it is the closest memory i've procured from you."),
+            character("recently...")            
+          
            
 
             
@@ -166,6 +212,7 @@ const scenes = [
             { label: "No", next: true }
         ]
     },
+
 
 
 

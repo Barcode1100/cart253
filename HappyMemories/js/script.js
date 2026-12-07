@@ -134,7 +134,7 @@ function drawChoices(sceneData) {
         const b = choiceBox(i);
         const over = mouseX > b.x && mouseX < b.x + b.w && mouseY > b.y && mouseY < b.y + b.h;
         noStroke();
-        fill(0, over ? 220 : 170);
+        fill(135, 206, 235, over ? 220 : 170);
         rect(b.x, b.y, b.w, b.h);
         fill(255);
         text(c.label, b.x + b.w / 2, b.y + b.h / 2);
@@ -156,7 +156,7 @@ function character(words) {
 
 // Makes the voice's text red
 function voice(words) {
-    return { text: words, colour: [255, 66, 0] };
+    return { text: words, colour: [200, 0, 0] };
 }
 
 // Plays a sound effect from the start
