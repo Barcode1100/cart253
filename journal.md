@@ -79,6 +79,8 @@ For my last prototype however i decided to do something a bit more structured. I
 
 ## FINAL PROJECT - Happy Memories
 
+### Week One
+
 For my final project, i realised i've been mostly relying on using others images, or external ideas to create my prototypes. I wanted this one to be created from my SOUL. 
 
 For the very first week, i found myself just aimlessly grasping onto ideas hoping that one would stick. I looked around and asked what others were planning on doing but a lot of them were in the same boat. When the idea finally came to me i was half asleep at 3 am and knew i had to immediately write it down. When i woke up the next morning it was jumbled mess but i was able to finalise my idea after an off-hand comment my mother made about something that i can't really remember while im writing this. 
@@ -95,7 +97,9 @@ Whether or not i add different ambient sounds to each scene is up to whether or 
 
 Through these memories you will have the option at the end to choose whether or not you want to take that fragment based on the characters thoughts whilst exploring. Taking a wrong memory will permit you to continue but you will not be able to achieve the "true" ending and reach the last scene.
 
-This biggest thing i learned when making this project was organising the game around data. Instead of writing seperate code for every screen, i put each scene in a 'scenes' array. Each scene holds its unique background image, the lines of dialogue, its choices and in a select few scenes, its music. The engine in the draw and mousepressed functions only has to read which scene is current. Adding a new memory means adding one entry to the list, not rewriting the game. I also made functions for the text, making the character the white text and the mysterious voice the red text. This makes the dialouge stay readable and consistent even when switching who is speaking. 
+### Week 2 + 3
+
+This biggest thing i learned while working on this project was organising the game around data. Instead of writing seperate code for every screen, i put each scene in a 'scenes' array. Each scene holds its unique background image, the lines of dialogue, its choices and in a select few scenes, its music. The engine in the draw and mousepressed functions only has to read which scene is current. Adding a new memory means adding one entry to the list, not rewriting the game. I also made functions for the text, making the character the white text and the mysterious voice the red text. This makes the dialouge stay readable and consistent even when switching who is speaking. 
 
 A lot of the work went into the systems that make it feel like a game. I wrote a typewriter effect that reveals the text a few letters at a time and a white fade transition that is just a small state machine. The scene changes only once the screen is fully white. I added sound effects (made fully by me in FL Studio) for the choice buttons and the transitions, as well as 3 pieces of original music. Over my time in this course i learned that a lot of browsers block audio until the user clicks, so there is no music on the title screen and it only begins when the user presses 'Enter the Realm'. 
 
@@ -107,7 +111,9 @@ My first version sent the player to the bad ending the moment they chose wrong. 
 
 I also had to reset the counter. When it loops and the player clicks "enter the realm" on the title screen, 'mistakes' goes back to zero, so a second playthrough doesnt carry over old errors. Testing this meant walking through every case, such as all correct, one wrong early, ans one wrong at the very end to make sure each reached the right ending. It taught me that one small variable, checked at the right moment can really control everything in a story.
 
-While working on the project, I learned that the majority of my bugs came from small mistakes rather than any big logic errors. This is the part where i thank Nick for teaching me about the browser console as that ended up being a massive help...most of the time. 
+### Week 4
+
+While finishing up the project, I learned that the majority of my bugs came from small mistakes rather than any big logic errors. This is the part where i thank Nick for teaching me about the browser console as that ended up being a massive help...most of the time. 
 
 Mistakes included, getting a bunch of reference errors because i named some files with .Png rather than .png. Similar errors happened in the 'scenes' files whilst i was writing dialogue. A lot of the times id capitalise the names of who was talking, like using 'Voice: ""' rather than 'voice:""'. This made me stay really vigilant on my capitlisation throughout the remainder of this project. 
 
