@@ -51,7 +51,7 @@ async function setup() {
         s.background = await loadImage(s.image);
         
     }
-    titleCard = await loadImage("assets/images/TitleCard.png");
+    titleCard = await loadImage("assets/images/TitleCard(final).png");
 
     dialogueBox = await loadImage("assets/images/dialogue.png");
 

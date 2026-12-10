@@ -183,7 +183,7 @@ const scenes = [
             character("This place feels like a home i've never lived in."),
             character("The air is so clear, and I somehow don't feel so alone."),
             character("But, I can't help but think...that i've made an irreversible choice here."),
-            character("Even if i've never been here."),
+            character("Even if i feel like... i haven't stepped foot here."),
             character("..."),
             character("I wonder..."),
             character("If it will be morning, or night soon."),
