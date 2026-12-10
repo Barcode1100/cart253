@@ -273,7 +273,7 @@ const scenes = [
 
     // Bad ending 
     {
-        image: "assets/images/BadEnd.png",
+        image: "assets/images/Badend.png",
         song: "BadEnding.mp3",
         lines: [
             voice("I believe you have a lot left to experience."),
