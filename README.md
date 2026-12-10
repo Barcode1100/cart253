@@ -265,7 +265,19 @@ Last one standing wins!
 
 # FINAL PROJECT - REMINISCENSE
 
-[Link to Game]
+[Link to Game](./Reminiscence/index.html)
+
+Reminiscence is a choice-based game that challenges your intuition when it comes to understanding people. 
+To achieve the 'True' Ending, you must correctly identify 3 'good' memories based off the character dialogue.
+
+If you are really bad at reading people, there is a guide in the README of the game.
+
+>![Image of Title Screen](./topics/version-control/version-control-workflow/assets/images/rem.png)
+
+[Link to README](./Reminiscence/README.md)
+
+[Link to Code](https://github.com/Barcode1100/cart253/blob/main/Reminiscence/js/script.js)
+[Link to Scenes Script](https://github.com/Barcode1100/cart253/blob/main/Reminiscence/js/scenes.js)
 
 
 

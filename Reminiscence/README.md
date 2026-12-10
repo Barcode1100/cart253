@@ -18,6 +18,9 @@ Retrieving a negative memory fragment at any point, or failing to retrieve a pos
 
 Focus on your intuition!
 
+# SPOILERS A THE VERY END OF THE PAGE FOR HOW TO GET THE GOOD ENDING!!!!
+
+
 ## Attribution
 
 
@@ -32,3 +35,19 @@ Focus on your intuition!
 
 
 > This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.
+
+# FINAL SPOILER WARNING!!!
+.
+.
+.
+.
+.
+.
+Guide: 
+
+ Mem 1: BAD - No
+ Mem 2: GOOD - Yes
+ Mem 3: GOOD - Yes
+ Mem 4: BAD - No
+ Mem 5: GOOD - Yes
+ Mem 6: BAD - I Can't 
