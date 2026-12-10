@@ -2,7 +2,7 @@
 
 Sawyer Power
 
-[View this project online](URL_FOR_THE_RUNNING_PROJECT)
+[View this project online](./Reminiscence/index.html)
 
 ## Description
 
