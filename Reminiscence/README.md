@@ -6,6 +6,8 @@ Sawyer Power
 
 ## Description
 
+NOTE: PRESS F TO FULLSCREEN AND ESC TO uhhhh UNFULLSCREEN
+
 Reminiscence is a choice-based game that challenges your intuition when it comes to understanding people. 
 You play through the eyes of an unnamed character who is told to go through 6 emotion-filled memories to get another shot at life.
 

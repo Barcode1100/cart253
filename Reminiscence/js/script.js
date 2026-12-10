@@ -26,6 +26,7 @@ let music;             // the game music, starts when "Enter the realm" is click
 
 let titleCard;         // the title card i drew for this game
 let dialogueBox;       // the custom dialouge box i cooked up.
+let choiceImage;       // Choice box asset i concocted
 
 let endingMusic = null; // the ending's song, made when an ending starts
 
@@ -38,7 +39,7 @@ async function setup() {
 
     optionSound = new Audio("assets/audio/option.mp3");
     transitionSound = new Audio("assets/audio/Transition.mp3");
-    music = new Audio("assets/audio/Reminicense.wav");
+    music = new Audio("assets/audio/reminicense(final).wav");
     music.loop = true;     // keeps repeating
     music.volume = 0.2;    // 0 is silent, 1 is full volume
     optionSound.volume = 1;
@@ -52,7 +53,9 @@ async function setup() {
     }
     titleCard = await loadImage("assets/images/TitleCard.png");
 
-    dialogueBox = await loadImage("assets/images/dialouge.png");
+    dialogueBox = await loadImage("assets/images/dialogue.png");
+
+    choiceImage = await loadImage("assets/images/Choice.png");
 
     createCanvas(1600, 1000);
     textFont("VT323");
@@ -85,6 +88,8 @@ function drawLines(lines) {
     if (!current) {
         return;
     }
+
+    //changes text scroll speed
 
     shown = min(shown + 0.6, current.text.length);
 
@@ -134,15 +139,19 @@ function drawChoices(sceneData) {
 
     // Draw each choice button, highlighting the one under the mouse.
 
-    sceneData.choices.forEach((c, i) => {
-        const b = choiceBox(i);
-        const over = mouseX > b.x && mouseX < b.x + b.w && mouseY > b.y && mouseY < b.y + b.h;
-        noStroke();
-        fill(135, 206, 235, over ? 220 : 170);
-        rect(b.x, b.y, b.w, b.h);
-        fill(255);
-        text(c.label, b.x + b.w / 2, b.y + b.h / 2);
-    });
+  sceneData.choices.forEach((c, i) => {
+    const b = choiceBox(i);
+    const over = mouseX > b.x && mouseX < b.x + b.w && mouseY > b.y && mouseY < b.y + b.h;
+
+    tint(over ? 255 : 200);   // a bit dimmer until the mouse is over it
+    image(choiceImage, b.x + b.w / 2, b.y + b.h / 2, b.w, b.h);
+    noTint();
+
+    noStroke();
+    fill(255);
+    text(c.label, b.x + b.w / 2, b.y + b.h / 2);
+});
+
 }
 
 // Draws the title card image if the scene has a title.
